@@ -41,7 +41,7 @@ class PasswordController extends ActionController
      * @param ?string $password the entered password
      * @param ?string $referer URL to redirect to. Takes pre
      */
-    public function unlockAction(?string $password = null, ?string $referer = null): ResponseInterface
+    public function unlockAction(?string $password = null, string $referer = ''): ResponseInterface
     {
 
         $neededPassword = $this->settings['password'] ?? null;
@@ -80,7 +80,7 @@ class PasswordController extends ActionController
             // so if the redirect page is a protected page, you can
             // @todo: maybe we need to do the storeInSession in an earlier phase.
             $frontendUserAuthentication->fetchGroupData($this->request);
-            if ($referer !== null) {
+            if ($referer !== '') {
                 return new RedirectResponse($referer);
             }
             $contentObjectRenderer = $this->request->getAttribute('currentContentObject');
